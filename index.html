@@ -7,12 +7,12 @@
 <meta name="description" content="Portfolio of Samiha Abeda Nur, architect, designer, 3D visualiser, AI and computational designer in Barcelona.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pages.css?v=7"><link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="pages.css?v=10"><link rel="stylesheet" href="site.css?v=10">
 </head>
 <body>
 <header class="bar">
   <a class="me" href="#home">Samiha, Architect</a>
-  <nav class="pills" aria-label="Main"><a class="pill" href="#contents"><b class="roll" style="font-weight:400"><span data-t="Menu">Menu</span></b><i></i></a><a class="pill go " href="#contact"><b class="roll" style="font-weight:400"><span data-t="Contact">Contact</span></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></a></nav>
+  <nav class="pills" aria-label="Main"><button class="pill burger" type="button" aria-expanded="false" aria-controls="menu"><b class="roll" style="font-weight:400"><span data-t="Menu">Menu</span></b><i></i></button><a class="pill go " href="#contact"><b class="roll" style="font-weight:400"><span data-t="Contact">Contact</span></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></a></nav>
   <p class="bcn">Barcelona <time class="clock"></time></p>
 </header>
 
@@ -25,16 +25,11 @@
         <ul class="roles"><li>Architect</li><li>Designer</li><li>3D Visualiser</li><li>AI and Computational Designer</li></ul>
         <a class="pill go see" href="#work"><b class="roll" style="font-weight:400"><span data-t="See my works">See my works</span></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></a>
       </section>
-      <nav class="contents" aria-label="Contents">
-        <img class="back1" src="images/stage/skyscraper.webp" alt="">
-        <ul class="wheel"></ul>
-      </nav>
       <section class="about" aria-label="About">
+        <figure><img src="images/me/making.jpg" alt="Hands setting a building into the wood and white model of Youthsphere" width="2000" height="1073" loading="lazy"></figure>
         <div class="words1"><h2>about me</h2>
           <p>I am an architect driven by <em>curiosity</em> and <em>creativity</em>, with a growing enthusiasm for <b>AI</b> and modern design technologies. My work blends spatial sensitivity with a forward-looking mindset, always exploring new ways to shape the built environment <em>sustainably</em>.</p>
           <p>I live in Barcelona, where I am studying for my master’s at the Institute for Advanced Architecture of Catalonia (<b>IAAC</b>).</p></div>
-        <!-- Samiha: your photo while working on a model goes here. Replace images/me/model.jpg, or change the name below -->
-        <figure><img src="images/me/model.jpg" alt="Architectural model of Youthsphere in white and wood" width="2000" height="1500" loading="lazy"></figure>
       </section>
     </div>
   </div>
@@ -91,22 +86,26 @@
     <ul id="social"></ul>
   </section>
 </main>
+<nav class="contents" id="menu" aria-label="Contents" inert>
+  <img class="back1" src="images/stage/skyscraper.webp" alt="" loading="lazy">
+  <ul><li><a href="#about">About</a></li><li><a href="#work">Projects</a></li><li><a href="#lab">AI Projects</a></li><li><a href="#cv">Resume</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
 <div class="curtain"></div>
 <div id="ai" class="sheet1" role="dialog" aria-modal="true" aria-label="AI project" hidden><div class="hall"><div class="bench">
   <div class="side1"><div class="modes" role="group" aria-label="Ways to look at this project"></div><div class="view"><div class="room"></div><button class="hold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button></div><p class="cap1" aria-live="polite"></p><div class="reel"></div></div>
   <div class="tell"></div>
 </div></div><button class="back glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></button></div>
 <div id="project" class="sheet1" hidden><div class="hall"></div><button class="back glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></button></div>
-<script src="projects.js?v=7"></script>
-<script src="shared.js?v=7"></script>
-<script src="feature.js?v=7"></script>
-<script src="youthsphere.js?v=7"></script>
-<script src="skyscraper.js?v=7"></script>
-<script src="the-bay.js?v=7"></script>
-<script src="more-pages.js?v=7"></script>
-<script src="lab-live.js?v=7"></script>
-<script src="lab.js?v=7"></script>
-<script src="site.js?v=7"></script>
-<script src="project.js?v=7"></script>
+<script src="projects.js?v=10"></script>
+<script src="shared.js?v=10"></script>
+<script src="feature.js?v=10"></script>
+<script src="youthsphere.js?v=10"></script>
+<script src="skyscraper.js?v=10"></script>
+<script src="the-bay.js?v=10"></script>
+<script src="more-pages.js?v=10"></script>
+<script src="lab-live.js?v=10"></script>
+<script src="lab.js?v=10"></script>
+<script src="site.js?v=10"></script>
+<script src="project.js?v=10"></script>
 </body>
 </html>

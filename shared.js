@@ -2,10 +2,6 @@
 (() => {
   /* ---- Samiha: put your links here. An entry with an empty url is not shown on the site. ---- */
   const SOCIAL = [
-    { name: "Email", text: "samihaabeda@gmail.com", url: "mailto:samihaabeda@gmail.com" },
-    { name: "Phone", text: "+34 603 170 546", url: "tel:+34603170546" },
-    { name: "WhatsApp", text: "+45 28 83 23 89", url: "https://wa.me/4528832389" },
-    { name: "WhatsApp", text: "+880 1674 724446", url: "https://wa.me/8801674724446" },
     { name: "LinkedIn", text: "samihaabeda", url: "https://www.linkedin.com/in/samihaabeda/" },
     { name: "GitHub", text: "samihaabedanur", url: "https://github.com/samihaabedanur" },
     { name: "Behance", text: "samiha_abeda", url: "https://www.behance.net/samiha_abeda" },
