@@ -1,6 +1,6 @@
 /* Nirjhor Sports Complex as a slideshow. The slideshow itself is in thread.js, the styles in thread.css. */
 (() => {
-  const { img, slide, full, whole, note, cover, facts } = DECK.tools("images/nirjhor/");
+  const { img, slide, full, cover, facts } = DECK.tools("images/nirjhor/");
   const tags = l => l.map(([n, x, y], i) => `<span style="left:${x}%;top:${y}%;--i:${i}">${n}</span>`).join("");
   const SITE1 = [["Noise and air pollution", 34, 8], ["Site", 56, 16], ["Industrial area", 73, 27], ["Busy city centre", 86, 48]], PLACES = [["Reception", 8, 72], ["Restaurant", 23, 50], ["Pool", 39, 47], ["Cottage", 52, 19], ["Football field", 73, 50], ["Seating area", 61, 66], ["Locker room", 91, 55]];
   FEATURE.nirjhor = DECK.deck(p => { const T = Object.fromEntries(p.text); return [
@@ -9,9 +9,11 @@
     slide("From above", "above1", `<div class="map1">${img("aerial.jpg", "The whole complex from above: reception, restaurant, pool, cottage, football field and locker room", 2000, 971)}${tags(PLACES)}</div><h2>From above</h2>`),
     slide("Ground floor plans", "plans1", `<h2>Ground floor plans</h2><figure>${img("plans.webp", "Ground floor plans of the restaurant, the locker room and the cottage", 1621, 1046)}<figcaption><b>Restaurant</b><b>Locker and changing room</b><b>Cottage</b></figcaption></figure>`),
     slide("The curved sports net", "net1", `<div><h2>The curved sports net</h2><p>${T["The curved sports net"]}</p>${img("net-gate.webp", "The gate of the sports net", 1024, 1020, "round")}</div>${img("net-sketch.webp", "Pencil sketch of the field and the net", 1414, 1024)}${img("net-court.webp", "Two people playing basketball inside the net", 1024, 1024)}`),
-    whole("Swimming pool", "The pool curves past the cottage and its green balconies.", "pool.jpg?v=2", "The swimming pool and the cottage with green balconies, and the curved sports net behind the trees", 1600, 1131),
-    whole("Football field", "The curved net surrounds the field, with the cottage behind it.", "field.jpg", "The green football field inside the curved net, with the cottage behind it", 1600, 1131),
+    full("Swimming pool", "pool.jpg?v=3", "The swimming pool and the cottage with green balconies, and the curved sports net behind the trees", 2400, 1410, "The pool curves past the cottage and its green balconies."),
+    full("Football field", "field.jpg?v=3", "The green football field inside the curved net, with the cottage behind it", 2356, 1662, "The curved net surrounds the field, with the cottage behind it."),
     full("Restaurant", "restaurant-1.jpg", "The restaurant with curved wooden ribs, woven lamps and yellow chairs", 1881, 1047),
-    slide("Restaurant, more views", "mosaic1", note(img("outdoor.jpg", "Tables outside under strings of lights", 626, 449), "Outdoor seating") + `<div>${note(img("reception.jpg", "Curved wooden counter under a row of lamps", 795, 442), "Reception")}${note(img("restaurant-2.jpg", "Wall with climbing plants and the name of the café", 725, 430), "Green wall")}</div>`),
+    full("Outdoor seating", "outdoor.jpg?v=3", "Tables outside under strings of lights", 1252, 898),
+    full("Reception", "reception.jpg?v=3", "Curved wooden counter under a row of lamps", 1590, 884),
+    full("Green wall", "restaurant-2.jpg?v=3", "Wall with climbing plants and the name of the café", 1450, 860),
   ]; });
 })();

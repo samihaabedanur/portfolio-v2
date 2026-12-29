@@ -11,6 +11,8 @@
 
   /* ---- the name: letters roll up one after the other ---- */
   const name = $(".myname"), text = name.textContent; name.setAttribute("aria-label", text); name.innerHTML = [...text].map((c, i) => c === " " ? '<span class="gap" aria-hidden="true"></span>' : `<span aria-hidden="true" style="--i:${i}">${c}</span>`).join("");
+  /* the same name in white, seen only where the portrait is */
+  const over = document.createElement("div"), white = name.cloneNode(true); over.className = "over1"; over.setAttribute("aria-hidden", "true"); white.removeAttribute("aria-label"); over.append(white); $(".portrait").after(over);
   const word = $(".last"); word.innerHTML = [...word.textContent].map(c => `<span>${c}</span>`).join("");
 
   /* a list that turns with the scroll: the name in front stays in the middle. The pointer can also light up a name */
@@ -39,8 +41,7 @@
     const s = y / H, w = (y - works.offsetTop) / H, a = part(s, ...T.zoom), k = still ? 0 : a;
     if (s < T.first + 1) {
       if (nameStem) k > 0 ? grow(name, nameStem, k ** 1.25) : name.style.transform = "";
-      man.style.opacity = 1 - part(a, .1, .36); man.style.transform = `translateX(-50%) scale(${1 + k * .5})`; for (const e of extra) { e.style.opacity = 1 - part(a, 0, .16); e.style.visibility = a > .16 ? "hidden" : ""; }
-      name.classList.toggle("solid", a > .36);
+      white.style.cssText = name.style.cssText; man.style.opacity = over.style.opacity = 1 - part(a, .1, .36); man.style.transform = `translateX(-50%) scale(${1 + k * .5})`; over.style.setProperty("--z", 1 + k * .5); for (const e of extra) { e.style.opacity = 1 - part(a, 0, .16); e.style.visibility = a > .16 ? "hidden" : ""; }
       const b = part(s, ...T.about), e = still ? +(b > .5) : out(b); about.style.visibility = b ? "visible" : ""; hero.style.visibility = e === 1 ? "hidden" : ""; left.style.transform = `translateX(${-101 * (1 - e)}%)`; right.style.transform = `translateX(${101 * (1 - e)}%)`;
     }
     if (w > -1.2 && w < last + GROW + 1.5) {
