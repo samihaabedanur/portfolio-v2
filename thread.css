@@ -9,14 +9,14 @@
 .feature .cover1,.feature .bleed{padding:0;display:block}.cover1 img,.bleed img{width:100%;height:100%;object-fit:cover}.bleed::after,.cover1::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(8,8,8,.62));pointer-events:none}.bleed h2,.cover1>div{position:absolute;z-index:1;left:clamp(24px,3cqw,48px);bottom:26px;color:#fff}
 .cover1 h1{font-size:clamp(46px,7cqw,116px)!important;line-height:.95}.cover1 p{margin:10px 0 0;font-size:clamp(15px,1.5cqw,21px)}
 
-.feature .whole1{padding:0 0 0 clamp(40px,6cqw,100px);grid-template-columns:1fr auto;gap:clamp(24px,3cqw,56px)}.whole1 img{height:100cqh;width:auto;max-width:74cqw;object-fit:cover}
-@container (min-width:601px){.whole1 img[src*="pool"]{height:auto;width:min(74cqw,170.2cqh)}}
+/* one room or view: whole, as large as the page allows */
+.feature .whole1{padding:0 0 0 clamp(24px,3cqw,64px);grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,2cqw,44px)}.whole1 img,.room2 img{height:auto;width:min(76cqw,100cqh*var(--r));max-width:none}
 .story{grid-template-columns:1fr 1fr}.story img{width:100%;height:auto}.slide dl{margin-top:26px;font-size:14px;max-width:34em}.slide dl>div{padding:8px 0}
 .feature .ceiling{grid-template-columns:1fr auto 1fr;padding-top:24px;gap:3cqw}.mural{height:calc(100cqh - 108px);width:auto}.ceiling .round{width:min(17cqw,27cqh);height:auto}.c1 figure{margin-top:4cqh}.c2{display:grid;gap:3cqh}.c2 figure:first-child img{width:min(21cqw,34cqh);height:auto}.ceiling figcaption{max-width:26em;margin-top:8px}
 .feature .floor{grid-template-columns:auto 1fr;padding-top:20px;gap:3cqw}.map1{position:relative;width:min(66cqw,(100cqh - 104px)*1.299)}.map1 img{width:100%;height:auto}.map1 span{position:absolute;transform:translate(-50%,-50%);padding:4px 10px 5px;border-radius:99px;background:rgba(18,18,18,.86);color:#fff;font-size:clamp(10.5px,1cqw,13px);font-weight:500;line-height:1.1;white-space:nowrap}
 .desk1{grid-template-columns:1.25fr 1fr}.desk1 .solo{height:calc(100cqh - 140px);width:auto;max-width:100%;object-fit:contain;justify-self:center}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw;margin-top:4cqh;align-items:end}.four img{width:100%;height:auto}
 .two1{grid-template-columns:1.501fr 1.636fr;align-content:center}.feature .two1{gap:18px clamp(16px,2cqw,34px);padding-left:clamp(28px,4cqw,64px);padding-right:clamp(28px,4cqw,64px)}.two1 img{width:100%;height:auto}
-.feature .office1{grid-template-columns:min(52cqw,(100cqh - 330px)*1.469) min(32cqw,(100cqh - 330px)*1.147);justify-content:center;align-items:end}.feature .office1{padding-top:72px;padding-bottom:84px;align-content:center}.over{grid-column:1/-1}.over p{margin-top:8px}
+.feature .office1{grid-template-columns:min(46.8cqw,(100cqh - 264px)*1.469) min(36.5cqw,(100cqh - 264px)*1.147);justify-content:center;align-items:end}.feature .office1{padding-top:72px;padding-bottom:84px;align-content:center}.over{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:3cqw;align-items:center}.over p{margin-top:0}
 .feature .coffee1{grid-template-columns:auto auto minmax(0,1fr);padding-top:24px;gap:2.6cqw}.coffee1 img{height:min(100cqh - 112px,46cqw);width:auto}.coffee1 img+img{height:min(74cqh,34cqw)}
 
 /* Nirjhor Sports Complex */
@@ -25,7 +25,7 @@
 .feature .above1{padding:0;grid-template-rows:auto 1fr;gap:0;justify-items:center;background:#fff}.above1 .map1{width:min(100cqw,(100cqh - 66px)*2.06)}.above1 h2{justify-self:start;padding-left:clamp(24px,3cqw,48px);align-self:center}
 .feature .plans1{padding:20px clamp(28px,4cqw,64px) 74px;grid-template-columns:auto 1fr;align-items:center}.plans1 h2{max-width:5em}.plans1 figure{justify-self:start}.plans1 img{width:auto;height:min(100cqh - 130px,46cqw)}.plans1 figcaption{display:grid;grid-template-columns:33% 31% 1fr}
 .feature .net1{grid-template-columns:1fr 1.381fr 1fr;gap:2.6cqw;padding-left:clamp(28px,4cqw,64px);padding-right:clamp(28px,4cqw,64px)}.net1>img{width:100%;height:auto}.net1 p{font-size:clamp(14px,1.2cqw,17px)}.net1 .round{width:min(15cqw,24cqh);height:auto;margin-top:3cqh;border:0}
-.feature .mosaic1{--w:min(31cqw,(100cqh - 200px)/1.15);padding:24px 2cqw 84px;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:22px}.mosaic1 img{width:var(--w);height:auto}.mosaic1>figure img{width:calc((var(--w)*1.149 + 44px)*1.394)}.mosaic1>div{display:grid;gap:14px}.mosaic1 figcaption{margin-top:6px}
+.feature .two2{grid-template-columns:1.394fr 1.686fr}
 
 /* Chandra Mahal Eco Park and Smart Innovation School */
 .feature .sea1{background:#16515f;color:#fff}.sea1 h1{font-size:clamp(50px,6.6cqw,120px)!important;max-width:6em}.sea1 p{color:#fff}.sea1 img{-webkit-mask:linear-gradient(90deg,transparent,#000 24%);mask:linear-gradient(90deg,transparent,#000 24%)}
@@ -33,6 +33,7 @@
 .feature .concept1{padding:14px 20px 14px clamp(28px,4cqw,64px);grid-template-columns:1fr auto 1fr;gap:20px}.concept1 img{height:min(100cqh - 28px,54cqw);width:auto}.concept1 h2{align-self:center}
 .feature .master1{padding:12px clamp(28px,4cqw,64px) 12px clamp(130px,14cqw,240px);grid-template-columns:auto 1fr;gap:6cqw}.master1 img{height:calc(100cqh - 24px);width:auto}.master1 ol{margin:16px 0 0 1.5em;font-size:clamp(14.5px,1.25cqw,20px);line-height:1.75}.master1 li::marker{font-weight:600}
 .feature .place1{padding:0;grid-template-columns:auto minmax(0,1fr);gap:0}.place1 img{height:100cqh;width:auto;max-width:66cqw;object-fit:cover}.place1>div{padding:0 clamp(28px,5cqw,90px)}.place1 h2{font-size:clamp(30px,3.9cqw,66px);max-width:9em;text-wrap:balance}
+.place1.room2 img{height:auto;width:min(72cqw,100cqh*var(--r));max-width:none}.feature .room2>div{padding:0 clamp(20px,2.4cqw,56px)}.feature .room2 h2{font-size:clamp(28px,3cqw,46px)}
 .feature .cut1{padding:20px 0 84px;grid-template-columns:1fr;align-content:center;gap:58px}.cut1 h2{padding-left:clamp(28px,4cqw,64px)}.cut1 .map1{width:100%}.cut1 .map1 span{top:-14px}
 
 /* what arrives with a slide */
@@ -57,7 +58,7 @@
  .feature .cover2{padding:66px 0 78px;gap:20px;align-content:center}.cover2 img{order:0;width:100%;height:auto;max-width:none}.cover2>div{padding:0 20px;order:-1}.cover2 h1{font-size:44px!important}
  .site1 .map1,.above1 .map1{width:100%;margin:0}.feature .above1{padding:66px 0 78px;grid-template-rows:auto auto;gap:14px;align-content:center}.above1 h2{padding:0 20px}
  .plans1 h2{max-width:none}.plans1 img{width:100%;height:auto}.net1 .round{display:none}.net1>img{width:auto;max-width:100%;height:25cqh;justify-self:center}.net1 h2{margin-top:0}
- .mosaic1 img,.mosaic1>figure img{width:auto;max-width:100%;height:19cqh}.feature .mosaic1{gap:12px;padding:66px 20px 78px;justify-content:start}.feature .plans1{padding:66px 20px 78px}
+ .over{grid-template-columns:1fr;gap:8px}.place1.room2 img{width:100%}.feature .room2>div{padding:0 20px}.feature .plans1{padding:66px 20px 78px}
  .sea1 img{-webkit-mask:none;mask:none;max-height:calc(100cqh - 290px);object-fit:cover}.sea1 h1{font-size:44px!important}.about2 p{font-size:16px}.concept1 img{width:calc(100% + 28px);max-width:none;height:auto;margin:0 -14px}
  .master1 img{width:auto;height:50cqh;justify-self:center}.master1 ol{columns:2;font-size:13.5px;line-height:1.6;margin-top:8px}
  .feature .place1{padding:66px 0 78px;gap:16px;align-content:center}.place1 img{width:100%;max-width:none;height:auto;max-height:calc(100cqh - 290px)}.place1>div{padding:0 20px}

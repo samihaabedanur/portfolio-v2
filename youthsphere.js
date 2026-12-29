@@ -10,7 +10,7 @@ FEATURE.youthsphere = (() => {
   const icon = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 
   const html = p => { const T = Object.fromEntries(p.text); return `
-    ${KIT.start(p, D + "main.jpg", "Youthsphere seen from the sports field at sunset", 1824, 1026, PARTS, `<div class="idea"><h2>Concept</h2><p>${T.Concept}</p><div class="three">${IDEA.map(([f, a, w, h, b]) => fig(f, a, w, h, "up", b)).join("")}</div></div>`)}
+    ${KIT.start(p, D + "main.jpg?v=2", "Youthsphere seen from the sports field at sunset", 2400, 1350, PARTS, `<div class="idea"><h2>Concept</h2><p>${T.Concept}</p><div class="three">${IDEA.map(([f, a, w, h, b]) => fig(f, a, w, h, "up", b)).join("")}</div></div>`)}
     <section class="part place"><div><h2>Site</h2><p>${T.Site}</p><div class="maps">${SITE4.map(([f, n, w, h]) => fig(f, n, w, h, "iris")).join("")}</div></div>
       <div><h2>Sports</h2><div class="eight">${SPORT.map(([f, n, w, h]) => fig(f, n, w, h, "side")).join("")}</div></div></section>
     <section class="mass"><div class="part pin"><h2>Massing</h2><div class="stage">${MASS.map((t, i) => `<img src="${D}mass-${i + 1}.webp" alt="${t}" width="1340" height="740">`).join("")}</div><ol>${MASS.map(t => `<li>${t}</li>`).join("")}</ol></div></section>

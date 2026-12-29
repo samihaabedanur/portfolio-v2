@@ -5,7 +5,7 @@
   const STEP = .6; // how far to scroll for one slide, in heights of the page
   // the pieces of a slide; D is the folder with the images
   const tools = D => {
-    const img = (f, alt, w, h, c = "") => `<img${c && ` class="${c}"`} src="${D}${f}" alt="${alt}" width="${w}" height="${h}" loading="lazy" draggable="false">`;
+    const img = (f, alt, w, h, c = "") => `<img${c && ` class="${c}"`} src="${D}${f}" alt="${alt}" width="${w}" height="${h}" style="--r:${(w / h).toFixed(4)}" loading="lazy" draggable="false">`;
     const slide = (name, c, h) => ({ name, html: `<section class="slide ${c}" aria-label="${name}">${h}</section>` });
     const full = (name, f, alt, w, h) => slide(name, "bleed", `${img(f, alt, w, h)}<h2>${name}</h2>`);
     const whole = (name, line, f, alt, w, h) => slide(name, "whole1", `<div><h2>${name}</h2><p>${line}</p></div>${img(f, alt, w, h)}`);
