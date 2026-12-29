@@ -1,7 +1,7 @@
 /* Samiha Abeda Nur, portfolio 2. Light grey and near black, a heavy tight sans for the big words, a narrow serif for the lists, a mono for the small buttons. */
 :root{--ink:#121212;--soft:#5d5d5b;--paper:#e7e7e5;--dark:#111110;--serif:"Instrument Serif","Times New Roman",serif;--sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;--mono:"DM Mono",Consolas,monospace;--m:clamp(18px,2.2vw,40px)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}[hidden]{display:none!important}
-html{background:var(--dark);color-scheme:light}html.reading{overflow:hidden;scrollbar-gutter:stable}
+html{background:var(--dark);color-scheme:light}html.reading{overflow:hidden}
 body{color:var(--ink);font:400 16px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:inherit}ul{list-style:none}img,video{display:block}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:6px}

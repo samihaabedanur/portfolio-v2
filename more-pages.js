@@ -1,11 +1,8 @@
-/* The pages of Barque, Nibas, Nirjhor, Chandra Mahal Eco Park and Smart Innovation School, made from "Portfolio_Architecture 2.pptx".
+/* The pages of Barque and Nibas, made from "Portfolio_Architecture 2.pptx".
    The shared pieces are in feature.js, the styles in feature.css. */
 (() => {
   const icon = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   const part = (c, h) => `<section class="part ${c}">${h}</section>`;
-  // a gallery that moves on by itself; each image is [file, name, width, height]
-  const views = (D, l) => `<section class="part rooms"><h2>Views</h2><div class="strip" style="--a:${l[0][2] / l[0][3] / 2};--z:${l.at(-1)[2] / l.at(-1)[3] / 2}" tabindex="0" aria-label="Views of the project">${l.map(([f, n, w, h]) => `<figure><img src="${D}${f}" alt="${n}" width="${w}" height="${h}" loading="lazy" draggable="false"><figcaption>${n}</figcaption></figure>`).join("")}</div>
-      <div class="ctl"><button aria-label="Previous image">${icon("M14.5 6l-6 6 6 6")}</button><button aria-label="Pause the gallery">${icon("M9 6v12M15 6v12")}</button><button aria-label="Next image">${icon("M9.5 6l6 6-6 6")}</button></div></section>`;
   // a page: main image [alt, width, height], the names of the parts, what stands beside the introduction, and the parts
   const make = (id, main, parts, side, body) => { const D = `images/${id}/`, K = KIT.kit(D); FEATURE[id] = { run: KIT.run, html: p => { const T = Object.fromEntries(p.text); return KIT.start(p, D + "main.jpg", ...main, parts, side(K, T)) + body(K, T, D); } }; };
 
@@ -18,16 +15,4 @@
     ({ fig }) => part("massing", fig("massing.webp", "Massing diagram", 1800, 909, "lens") + fig("site.webp", "Site plan", 851, 538, "iris")) + part("draw", fig("plan-ground.webp", "Ground floor", 2400, 1264, "wipe"))
       + `<section class="plans"><div class="part draw">${fig("plan-odd.webp", "1st, 3rd and 5th floor", 2200, 1139, "wipe")}</div><div class="part draw">${fig("plan-even.webp", "2nd, 4th and 6th floor", 2146, 1165, "wipe")}</div></section>`
       + part("draw", fig("section-aa.webp", "Section AA’", 2200, 1028, "wipe")) + `<section class="plans"><div class="part draw">${fig("elevation-east.webp", "East elevation", 2200, 1212, "wipe")}</div><div class="part draw">${fig("elevation-south.webp", "South elevation", 1758, 1727, "down")}</div></section>`);
-
-  const PLACES = ["Parking", "Mangrove forest", "Pond", "Fishing pond", "Food stalls", "Restaurant and boating", "Helipad", "Dry playground", "Seating", "Water resort", "Water park"], CUT = [["Mangrove forest", 16.4], ["Boating area", 42.8], ["Playing area", 65.4], ["Restaurant", 77.2], ["Water park", 89.8]];
-  make("cm-eco-park", ["The resort from above, between the sea and the road: mangrove pond, lakes with boats, water villas and pools", 1455, 1899], ["About", "Concept", "Masterplan", "Section", "Plants and villa"],
-    ({ fig }) => fig("masterplan.webp", "Coloured masterplan", 1378, 2067, "down"),
-    ({ fig, pic }) => part("draw", fig("concept.webp", "Concept", 2000, 1332, "wipe", "Mangroves, boat tours and open green places to play"))
-      + part("master", `${pic("plan-cad.webp", "Drawn masterplan with numbered places", 1416, 1686, "down")}<div><h2>Masterplan</h2><ol>${PLACES.map(n => `<li>${n}</li>`).join("")}</ol></div>`)
-      + part("long", `<h2>Section AA’</h2><div class="show wipe"><img src="images/cm-eco-park/section-aa.webp" alt="Section through the mangroves, the boating lake, the restaurant and the water park" width="2600" height="596" loading="lazy">${CUT.map(([t, x], i) => `<span class="tag" style="left:${x}%;--i:${i}">${t}</span>`).join("")}</div>`)
-      + part("green", fig("plants.webp", "Green diversity", 1058, 1010, "iris", "When each plant flowers, how much shade it needs and who pollinates it") + fig("villa.webp", "Water villa plan", 466, 354, "wipe")));
-
-  make("smart-school", ["Classroom with a red mushroom house, a panda on the wall and curved tables", 2000, 1509], ["About", "Views"],
-    ({ fig }) => fig("plan-ground.webp", "Ground floor", 1109, 622, "wipe"),
-    (K, T, D) => views(D, [["play.jpg", "Indoor playing area", 687, 560], ["classroom.jpg", "Classroom", 762, 564], ["reception.jpg", "Reception and waiting", 701, 512], ["library.jpg", "Library", 762, 509], ["corridor.jpg", "Corridor", 697, 503], ["cafeteria.jpg", "Cafeteria", 763, 504]]));
 })();

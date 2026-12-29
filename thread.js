@@ -10,7 +10,7 @@
     const full = (name, f, alt, w, h) => slide(name, "bleed", `${img(f, alt, w, h)}<h2>${name}</h2>`);
     const whole = (name, line, f, alt, w, h) => slide(name, "whole1", `<div><h2>${name}</h2><p>${line}</p></div>${img(f, alt, w, h)}`);
     const note = (pic, t) => `<figure>${pic}<figcaption>${t}</figcaption></figure>`;
-    const cover = (p, alt, w, h, c = "cover1") => slide("Opening", c, `<img class="lead1" src="${D}main.jpg" alt="${alt}" width="${w}" height="${h}"><div><h1>${p.title}</h1><p>${p.subtitle}</p></div>`);
+    const cover = (p, alt, w, h, c = "cover1") => slide("Opening", c, `<img class="lead1" src="${D}main.jpg?v=3" alt="${alt}" width="${w}" height="${h}"><div><h1>${p.title}</h1><p>${p.subtitle}</p></div>`);
     const facts = p => `<dl>${Object.entries(p.facts).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
     return { img, slide, full, whole, note, cover, facts };
   };
@@ -18,7 +18,7 @@
   const ROOMS = [["Kitchenette", 51, 17], ["Coffee corner", 50.6, 36.5], ["Main office", 77.6, 33], ["Staff room", 14.2, 50], ["Reception", 30.7, 61], ["Waiting room", 49.4, 57], ["Meeting room", 73, 59], ["Break room", 14.5, 78], ["WC", 29.5, 76]];
 
   const slides = p => { const T = Object.fromEntries(p.text); return [
-    slide("Opening", "cover1", `<img class="lead1" src="${D}main.jpg" alt="Reception and waiting area with a ribbed wooden ceiling, an orange armchair and racks of clothes" width="1600" height="900"><div><h1>${p.title}</h1><p>${p.subtitle}</p></div>`),
+    slide("Opening", "cover1", `<img class="lead1" src="${D}main.jpg?v=3" alt="Reception and waiting area with a ribbed wooden ceiling, an orange armchair and racks of clothes" width="1600" height="900"><div><h1>${p.title}</h1><p>${p.subtitle}</p></div>`),
     slide("The story", "story", `<div><h2>The story</h2><p>${p.summary}</p><dl>${Object.entries(p.facts).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div>${note(img("weavers.webp", "Drawing of two weavers stretching coloured threads on a loom", 608, 425), T.Hands)}`),
     slide("The ceiling", "ceiling", `<div class="c1"><h2>The ceiling design</h2><p>${T["The ceiling design"]}</p>${note(img("anchor.webp", "Threads tied to a row of metal rings in the ground", 640, 640, "round"), T.Anchor)}</div>${img("mural.webp", "Pencil drawing of the thread mural, a long curtain of threads that hangs from a winding red line", 966, 1433, "mural")}<div class="c2">${note(img("loom.webp", "Drawing of two people working at a large loom", 608, 459), T.Rhythm)}${note(img("shelves.webp", "Shoes on a table under crossing threads that carry small shelves", 640, 640, "round"), T.Partition)}</div>`),
     slide("Ground floor plan", "floor", `<div class="map1">${img("plan.webp", "Watercolour plan of the ground floor, with the thread ceiling drawn over it", 1330, 1024)}${ROOMS.map(([n, x, y], i) => `<span style="left:${x}%;top:${y}%;--i:${i}">${n}</span>`).join("")}</div><div><h2>Ground floor plan</h2><p>The thread ceiling winds from the reception over the waiting area to the meeting room.</p></div>`),

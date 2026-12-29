@@ -29,19 +29,19 @@
     a.addEventListener("keydown", e => { if (!e.repeat && ["ArrowDown", "PageDown", " "].includes(e.key) && !e.target.closest("button") && end(a)) { e.preventDefault(); one(a); } }); };
 
   /* the growing image: from the gallery image to the place of the first image on the project page, while the white page opens around it */
-  const face = a => $(".opening img,.lead1", a), inset = r => { const h = hall.getBoundingClientRect(); return `inset(${r.top - h.top}px ${h.right - r.right}px ${h.bottom - r.bottom}px ${r.left - h.left}px round 8px)`; }, frame = (r, k) => ({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", borderRadius: k });
+  const face = a => $(".opening img,.lead1", a), inset = r => { const h = hall.getBoundingClientRect(); return `inset(${r.top - h.top}px ${h.right - r.right}px ${h.bottom - r.bottom}px ${r.left - h.left}px)`; }, frame = (r, k) => ({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", borderRadius: k });
   const flight = async (img, from, to, open, fade) => {
     const g = new Image(); g.src = img.src; g.className = "ghost"; g.alt = ""; g.style.objectPosition = getComputedStyle(img).objectPosition; await g.decode().catch(() => {}); box.append(g);
     const card = open ? from : to, big = open ? to : from, o = { duration: 1050, easing: EASE, fill: "both" };
     if (!open) await fin(g.animate([{ ...frame(big, big.r), opacity: 0 }, { ...frame(big, big.r), opacity: 1 }], { duration: 260, fill: "both" }));
     else g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, fill: "both" });
-    const c = hall.animate([{ clipPath: inset(card) }, { clipPath: "inset(-90px -90px -90px -90px round 90px)" }], { ...o, direction: open ? "normal" : "reverse", easing: open ? EASE : "cubic-bezier(.85,0,.3,1)" });
+    const c = hall.animate([{ clipPath: inset(card) }, { clipPath: "inset(-90px -90px -90px -90px)" }], { ...o, direction: open ? "normal" : "reverse", easing: open ? EASE : "cubic-bezier(.85,0,.3,1)" });
     const w = open ? null : hall.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, fill: "both" }); // only the image travels back
-    await fin(g.animate([frame(from, open ? "8px" : big.r), frame(to, open ? big.r : "8px")], o));
+    await fin(g.animate([frame(from, "0px"), frame(to, "0px")], o));
     if (open) { c.cancel(); await fin(g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: "both" })); } g.remove(); return { cancel() { c.cancel(); w?.cancel(); } };
   };
   const fin = a => Promise.race([a.finished, new Promise(r => setTimeout(r, (a.effect.getComputedTiming().endTime || 1000) + 250))]); // never waits longer than the movement itself, also in a hidden tab
-  const rect = e => { const r = e.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height, r: e.matches(".lead1") ? "10px" : "18px" }; };
+  const rect = e => { const r = e.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height, r: e.matches(".lead1") ? "0px" : "0px" }; };
   const seenCard = r => r.bottom > 0 && r.top < innerHeight && r.width > 0;
   const on = v => { box.hidden = !v; root.classList.toggle("reading", v); main.inert = v; window.WALKING = v; };
   const name = () => { document.title = `${list[at].title}, Samiha's Portfolio`; };
