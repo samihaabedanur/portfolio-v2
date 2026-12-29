@@ -6,9 +6,11 @@
   let at = -1, busy = false, title = document.title;
   const url = (h, push) => { try { history[push ? "pushState" : "replaceState"](null, "", h); } catch {} };
 
+  // the next project stays within the selected ones, or within the other ones
+  const after = i => i + 1 === SITE.main ? 0 : i + 1 === N ? SITE.main : i + 1;
   const HINT = ["Scroll twice to open it", "Once more"];
   const page = i => { // made once, kept for the next visit
-    const p = list[i], n = list[(i + 1) % N]; if (pages[i]) { hall.append(pages[i]); pages[i].scrollTop = 0; pages[i].dispatchEvent(new Event("rewind")); return pages[i]; }
+    const p = list[i], n = list[after(i)]; if (pages[i]) { hall.append(pages[i]); pages[i].scrollTop = 0; pages[i].dispatchEvent(new Event("rewind")); return pages[i]; }
     const a = pages[i] = document.createElement("article"); a.className = "work1" + (FEATURE[p.id] ? " feature" : ""); a.id = "s-" + p.id; a.tabIndex = -1; a.setAttribute("aria-label", p.title);
     a.innerHTML = FEATURE[p.id].html(p) + `<footer class="onward"><button aria-label="Next project: ${n.title}"><small>Next project</small><b>${n.title}</b><i><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><circle class="ring" cx="32" cy="32" r="30" pathLength="1"/><path d="M32 20v24M22 34l10 10 10-10"/></svg></i><span>${HINT[0]}</span></button></footer>`;
     hall.append(a); FEATURE[p.id]?.run(a, still); $(".onward button", a).onclick = () => next();
@@ -56,7 +58,7 @@
     if (fly && !still) { box.classList.add("moving"); a.scrollTo({ top: 0, behavior: "instant" }); a.dispatchEvent(new Event("rewind")); const f = face(a), c = await flight(f, rect(f), rect(card), false); on(false); c.cancel(); box.classList.remove("moving"); } else on(false);
     at = -1; hall.replaceChildren(); if (fly) card.focus({ preventScroll: true }); busy = false;
   }
-  async function next(i = (at + 1) % N) {
+  async function next(i = after(at)) {
     if (busy || at < 0) return; busy = true; const old = pages[at]; at = i; SITE.front(i); const a = page(i); url("#" + list[i].id); name();
     if (!still) { const o = { duration: 1000, easing: EASE, fill: "both" }, x = old.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(-22%)", opacity: .5 }], o); a.style.zIndex = 1; const y = a.animate([{ transform: "translateY(100%)" }, { transform: "none" }], o); await fin(y); old.remove(); x.cancel(); y.cancel(); a.style.zIndex = ""; } else old.remove();
     reset(old); reset(a); a.focus({ preventScroll: true }); busy = false;

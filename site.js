@@ -6,8 +6,10 @@
 
   /* ---- where things happen, in screen heights ---- */
   const T = { zoom: [.08, 1.2], about: [1.16, 2.05], first: 2.6 }, STEP = .42, GROW = 1.5;
-  const intro = $("#intro"), works = $("#works"), P = SITE.list, A = AIS.list, N = P.length, K = SITE.main, M = A.length, last = (N + M - 1) * STEP;
-  let H = innerHeight; const size = () => { H = $(".scene").offsetHeight; intro.style.height = (T.first + 1) * H + "px"; works.style.height = (last + .35 + GROW + 1) * H + "px"; };
+  const intro = $("#intro"), works = $("#works"), P = SITE.list, A = AIS.list, N = P.length, K = SITE.main, M = A.length, count = () => other ? N - K : K + M;
+  // scrolling goes through the selected projects and the AI projects. "Other projects" has its own scroll, and only its button opens it
+  let other = false, last = 0;
+  let H = innerHeight; const size = () => { last = (count() - 1) * STEP; H = $(".scene").offsetHeight; intro.style.height = (T.first + 1) * H + "px"; works.style.height = (last + .35 + GROW + 1) * H + "px"; }, group = v => { if (v !== other) { other = v; size(); } };
 
   /* ---- the name: letters roll up one after the other ---- */
   const name = $(".myname"), text = name.textContent; name.setAttribute("aria-label", text); name.innerHTML = [...text].map((c, i) => c === " " ? '<span class="gap" aria-hidden="true"></span>' : `<span aria-hidden="true" style="--i:${i}">${c}</span>`).join("");
@@ -17,7 +19,7 @@
   const wheel = (el, names) => { el.innerHTML = names.map(([t, h, k]) => `<li><a href="${h}">${t}<small>${k}</small></a></li>`).join(""); const links = $$("a", el); let over = -1, seen = "";
     links.forEach((a, i) => { a.onpointerenter = e => { if (e.pointerType === "mouse") over = i; draw(true); }; a.onpointerleave = () => { over = -1; draw(true); }; a.onfocus = () => { if (a.matches(":focus-visible")) { over = i; draw(true); } }; a.onblur = () => { over = -1; draw(true); }; });
     return x => { const lit = over >= 0 ? over : Math.round(x), key = lit + "|" + x.toFixed(3); if (key !== seen) { seen = key; el.style.transform = `translateY(${-(x + .5) * 1.06}em)`; links.forEach((a, i) => { a.style.setProperty("--o", i === lit ? 1 : Math.max(.26, .58 - Math.abs(i - x) * .07)); i === lit ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); }); } return lit; }; };
-  const wheels = $$(".work .wheel"), [w1, wo, w2] = wheels, row = p => [p.title, "#" + p.id, p.type], turnP = wheel(w1, P.slice(0, K).map(row)), turnO = wheel(wo, P.slice(K).map(row)), turnA = wheel(w2, A.map(e => [e.title, "#ai-" + e.id, e.year]));
+  const wheels = $$(".work .wheel"), [w1, w2, wo] = wheels, row = p => [p.title, "#" + p.id, p.type], turnP = wheel(w1, P.slice(0, K).map(row)), turnO = wheel(wo, P.slice(K).map(row)), turnA = wheel(w2, A.map(e => [e.title, "#ai-" + e.id, e.year]));
 
   /* ---- the pictures behind the projects ---- */
   const show = $(".show1"), pics = P.map((p, i) => { const g = new Image(); g.className = "shot"; g.alt = ""; g.tabIndex = -1; g.decoding = "async"; g.dataset.src = `images/stage/${p.id}.webp?v=6`; show.append(g); return g; }); show.append(...AIS.cards); const shots = [...pics, ...AIS.cards];
@@ -43,9 +45,10 @@
       name.classList.toggle("solid", a > .36);
       const b = part(s, ...T.about), e = still ? +(b > .5) : out(b); about.style.visibility = b ? "visible" : ""; hero.style.visibility = e === 1 ? "hidden" : ""; left.style.transform = `translateX(${-101 * (1 - e)}%)`; right.style.transform = `translateX(${101 * (1 - e)}%)`;
     }
+    if (other && w < -1) group(false); // back up at "about me": the gallery starts again with the selected projects
     if (w > -1.2 && w < last + GROW + 1.5) {
-      const x = clamp(w / STEP, 0, N + M - 1), zone = x >= N - .5 ? 2 : x >= K - .5 ? 1 : 0; wheels.forEach((e, i) => { e.classList.toggle("off", i !== zone); e.inert = i !== zone; }); tabs.forEach((t, i) => t.setAttribute("aria-pressed", i === zone));
-      const p = turnP(clamp(x, 0, K - 1)), o = turnO(clamp(x - K, 0, N - K - 1)), q = turnA(clamp(x - N, 0, M - 1)), g = part(w, last + .3, last + .35 + GROW); put([p, K + o, N + q][zone], w > -.7 && g < .6);
+      const x = clamp(w / STEP, 0, count() - 1), zone = other ? 2 : x >= K - .5 ? 1 : 0; wheels.forEach((e, i) => { e.classList.toggle("off", i !== zone); e.inert = i !== zone; }); tabs.forEach((t, i) => t.setAttribute("aria-pressed", i === zone));
+      const p = turnP(clamp(x, 0, K - 1)), q = turnA(clamp(x - K, 0, M - 1)), o = turnO(clamp(x, 0, N - K - 1)), g = part(w, last + .3, last + .35 + GROW); put([p, N + q, K + o][zone], w > -.7 && g < .6);
       word.style.visibility = g ? "visible" : ""; word.style.opacity = part(g, 0, .12); if (wordStem) still ? (word.style.transform = "") : grow(word, wordStem, part(g, .12, 1) ** 1.25); show.style.opacity = 1 - part(g, 0, .3) * .55; $(".front").style.opacity = 1 - part(g, 0, .14); $(".front").style.visibility = g > .14 ? "hidden" : "";
     } else if (front >= 0) put(front, false);
     const cy = cv.offsetTop - y, ky = contact.offsetTop - y, dark = (!still && a > .8 && part(s, ...T.about) < .55) || (w > -.04 && w < last + .3 + GROW * .8 && cy > 40) || ky < 40; bar.classList.toggle("light", dark);
@@ -57,26 +60,27 @@
   const jump = to => { scrollTo({ top: to, behavior: "instant" }); y = scrollY; draw(true); };
 
   /* going somewhere: a curtain closes, the page moves, the curtain opens */
-  const PLACE = { home: () => 0, about: () => (T.first - .25) * H, work: () => works.offsetTop + 1, other: () => works.offsetTop + K * STEP * H + 1, lab: () => works.offsetTop + N * STEP * H + 1, cv: () => cv.offsetTop, contact: () => contact.offsetTop }, curtain = $(".curtain"); let moving = false;
+  const PLACE = { home: () => 0, about: () => (T.first - .25) * H, work: () => works.offsetTop + 1, other: () => works.offsetTop + 1, lab: () => works.offsetTop + K * STEP * H + 1, cv: () => cv.offsetTop, contact: () => contact.offsetTop }, curtain = $(".curtain"); let moving = false;
+  const land = id => { group(id === "other"); jump(PLACE[id]()); };
 
   /* the menu: the contents page opens over whatever is on the screen */
   const menu = $("#menu"), burger = $(".burger"), label = $("span", burger), root = document.documentElement;
   const shown = v => { if (v === root.classList.contains("menu")) return; root.classList.toggle("menu", v); menu.inert = !v; burger.setAttribute("aria-expanded", v); label.textContent = label.dataset.t = v ? "Close" : "Menu";
-    if (v) { const at = [["contact", 0], ["cv", 0], ["lab", -.3 * H], ["work", 0], ["about", -.5 * H]].find(([id, d]) => scrollY + H * .3 >= PLACE[id]() + d)?.[0]; for (const a of $$("a", menu)) a.hash === "#" + at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); } };
+    if (v) { const at = [["contact", 0], ["cv", 0], ["lab", -.3 * H], ["work", 0], ["about", -.5 * H]].find(([id, d]) => !(other && id === "lab") && scrollY + H * .3 >= PLACE[id]() + d)?.[0]; for (const a of $$("a", menu)) a.hash === "#" + at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); } };
   burger.onclick = () => shown(!root.classList.contains("menu")); menu.addEventListener("click", e => { if (!e.target.closest("a")) shown(false); });
   addEventListener("keydown", e => { if (e.key === "Escape" && root.classList.contains("menu")) { e.stopImmediatePropagation(); shown(false); burger.focus(); } }, true);
 
-  async function go(id) { if (moving) return; const to = PLACE[id](); if (still) { shown(false); return jump(to); } moving = true; const done = (a, ms) => Promise.race([a.finished, new Promise(r => setTimeout(r, ms))]).then(() => a.finish()), o = { duration: 460, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" };
-    curtain.style.transformOrigin = "50% 100%"; await done(curtain.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], o), 560); shown(false); jump(to); curtain.style.transformOrigin = "50% 0"; await done(curtain.animate([{ transform: "scaleY(1)" }, { transform: "scaleY(0)" }], { ...o, delay: 90 }), 700); moving = false; }
+  async function go(id) { if (moving) return; if (still) { shown(false); return land(id); } moving = true; const done = (a, ms) => Promise.race([a.finished, new Promise(r => setTimeout(r, ms))]).then(() => a.finish()), o = { duration: 460, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" };
+    curtain.style.transformOrigin = "50% 100%"; await done(curtain.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], o), 560); shown(false); land(id); curtain.style.transformOrigin = "50% 0"; await done(curtain.animate([{ transform: "scaleY(1)" }, { transform: "scaleY(0)" }], { ...o, delay: 90 }), 700); moving = false; }
   document.addEventListener("click", e => { const l = e.target.closest?.("a[href^='#']"); if (!l || e.ctrlKey || e.metaKey || e.shiftKey) return; const id = l.hash.slice(1);
     if (PLACE[id]) { e.preventDefault(); try { history.pushState(null, "", l.hash); } catch {} go(id); } else if (id.startsWith("ai-")) { e.preventDefault(); AIS.open(A.findIndex(a => "ai-" + a.id === id)); } });
-  tabs[0].onclick = () => go("work"); tabs[1].onclick = () => go("other"); tabs[2].onclick = () => go("lab");
+  tabs[0].onclick = () => go("work"); tabs[1].onclick = () => go("lab"); tabs[2].onclick = () => go("other");
   // used by the pages that float over the site: bring a project to the front and hand over its picture
-  const bring = i => { jump(works.offsetTop + i * STEP * H + 1); return shots[i]; }; SITE.front = i => bring(i); SITE.frontAI = i => bring(N + i);
+  const bring = i => { const o = i >= K && i < N; group(o); jump(works.offsetTop + (o ? i - K : i < K ? i : i - N + K) * STEP * H + 1); return shots[i]; }; SITE.front = i => bring(i); SITE.frontAI = i => bring(N + i);
 
   $(".show1").style.cursor = "pointer"; $(".show1").onclick = () => open.click();
-  fit(); document.fonts.ready.then(measure); addEventListener("load", () => { measure(); const id = location.hash.slice(1); if (PLACE[id]) jump(PLACE[id]()); }, { once: true });
-  addEventListener("popstate", () => { const id = location.hash.slice(1) || "home"; if (PLACE[id] && !document.documentElement.classList.contains("reading")) { shown(false); jump(PLACE[id]()); } });
+  fit(); document.fonts.ready.then(measure); addEventListener("load", () => { measure(); const id = location.hash.slice(1); if (PLACE[id]) land(id); }, { once: true });
+  addEventListener("popstate", () => { const id = location.hash.slice(1) || "home"; if (PLACE[id] && !document.documentElement.classList.contains("reading")) { shown(false); land(id); } });
 
   /* contact */
   const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, ICON = {
