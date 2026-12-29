@@ -10,6 +10,7 @@
 .cover1 h1{font-size:clamp(46px,7cqw,116px)!important;line-height:.95}.cover1 p{margin:10px 0 0;font-size:clamp(15px,1.5cqw,21px)}
 
 .feature .whole1{padding:0 0 0 clamp(40px,6cqw,100px);grid-template-columns:1fr auto;gap:clamp(24px,3cqw,56px)}.whole1 img{height:100cqh;width:auto;max-width:74cqw;object-fit:cover}
+@container (min-width:601px){.whole1 img[src*="pool"]{height:auto;width:min(74cqw,170.2cqh)}}
 .story{grid-template-columns:1fr 1fr}.story img{width:100%;height:auto}.slide dl{margin-top:26px;font-size:14px;max-width:34em}.slide dl>div{padding:8px 0}
 .feature .ceiling{grid-template-columns:1fr auto 1fr;padding-top:24px;gap:3cqw}.mural{height:calc(100cqh - 108px);width:auto}.ceiling .round{width:min(17cqw,27cqh);height:auto}.c1 figure{margin-top:4cqh}.c2{display:grid;gap:3cqh}.c2 figure:first-child img{width:min(21cqw,34cqh);height:auto}.ceiling figcaption{max-width:26em;margin-top:8px}
 .feature .floor{grid-template-columns:auto 1fr;padding-top:20px;gap:3cqw}.map1{position:relative;width:min(66cqw,(100cqh - 104px)*1.299)}.map1 img{width:100%;height:auto}.map1 span{position:absolute;transform:translate(-50%,-50%);padding:4px 10px 5px;border-radius:99px;background:rgba(18,18,18,.86);color:#fff;font-size:clamp(10.5px,1cqw,13px);font-weight:500;line-height:1.1;white-space:nowrap}
