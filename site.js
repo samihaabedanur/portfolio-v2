@@ -20,7 +20,7 @@
   const wheels = $$(".work .wheel"), [w1, wo, w2] = wheels, row = p => [p.title, "#" + p.id, p.type], turnP = wheel(w1, P.slice(0, K).map(row)), turnO = wheel(wo, P.slice(K).map(row)), turnA = wheel(w2, A.map(e => [e.title, "#ai-" + e.id, e.year]));
 
   /* ---- the pictures behind the projects ---- */
-  const show = $(".show1"), pics = P.map((p, i) => { const g = new Image(); g.className = "shot"; g.alt = ""; g.tabIndex = -1; g.decoding = "async"; g.dataset.src = `images/stage/${p.id}.webp?v=3`; show.append(g); return g; }); show.append(...AIS.cards); const shots = [...pics, ...AIS.cards];
+  const show = $(".show1"), pics = P.map((p, i) => { const g = new Image(); g.className = "shot"; g.alt = ""; g.tabIndex = -1; g.decoding = "async"; g.dataset.src = `images/stage/${p.id}.webp?v=4`; show.append(g); return g; }); show.append(...AIS.cards); const shots = [...pics, ...AIS.cards];
   const load = i => { for (const j of [i, i + 1, i - 1, ...pics.keys()]) { const g = pics[j]; if (g && g.dataset.src) { g.src = g.dataset.src; delete g.dataset.src; g.decode().catch(() => {}); } } };
   const info = $(".info p"), open = $(".info a"), tabs = $$(".tabs button"); let front = -1;
   const put = (i, visible) => { if (visible) AIS.play(i >= N ? i - N : -1); else AIS.play(-1); if (i === front) return; front = i; load(i); shots.forEach((s, j) => s.classList.toggle("on", j === i)); const ai = i >= N, e = ai ? A[i - N] : P[i];

@@ -64,3 +64,5 @@
  .deckbar{right:50%;translate:50% 0;bottom:16px}
 }
 @media (prefers-reduced-motion:reduce){.slide:not(.on)>*{translate:none!important;scale:none!important}}
+/* the very wide opening of Nirjhor: it fills a wide page; on a narrower one it shows whole, with the name below it */
+@container (max-aspect-ratio:1.8){.feature .wide1{display:grid;align-content:center;gap:28px}.feature .wide1 .lead1{height:auto}.feature .wide1>div{position:static;color:var(--ink);padding:0 clamp(20px,3cqw,48px)}.wide1::after{display:none}}
