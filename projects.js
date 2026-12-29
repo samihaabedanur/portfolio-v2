@@ -54,6 +54,21 @@ window.PROJECTS = [
     text: [["Programme", "Mangrove forest, pond and fishing pond, food stalls, restaurant and boating, water resort, water park, dry playground, seating, helipad and parking."]],
   },
   {
+    id: "thread-story", category: "professional", title: "A Thread Story", subtitle: "Office interior for Sourcing Bangladesh Ltd", images: 0,
+    facts: { Location: "Banani, Dhaka", Client: "Smart Innovation", Year: "2023", "My part": "Floor plans, digital mockups of interior and exterior, mood board and final renders" },
+    summary: "The office was designed to feel calm and simple, with functionality first and a refined look. Neutral tones, clean lines and natural light make it welcoming and uncluttered. Minimalist furniture with soft edges and warm textures was chosen for comfort and focus.",
+    text: [
+      ["Hands", "Here, hands that have woven history spin cotton into delicate strands, each thread a testimony of labour, resilience and ancestral wisdom."],
+      ["The ceiling design", "To celebrate this heritage, we created a Thread Mural, a physical manifestation of the journey from fibre to form."],
+      ["Anchor", "The threads descend and anchor into the ground, tethered like roots."],
+      ["Rhythm", "In Bangladesh, the art of making thread is not just a process. It is a rhythm, passed down through generations."],
+      ["Partition", "Each partition becomes a soft architecture of memory, reminding visitors that every space we inhabit is layered with invisible stories."],
+      ["The reception desk", "The desk reflects the simplicity and modern look of the office. It is intentionally understated: it does not ask for attention, yet has a bold and professional presence."],
+      ["Main office", "The desk and sofa strike a balance between professionalism and a cozy, welcoming atmosphere."],
+      ["The coffee bar", "The coffee bar is the focal point of the office, a place for relaxation and break time. The exposed brick wall behind it adds warmth and character to the space."],
+    ],
+  },
+  {
     id: "smart-school", category: "professional", title: "Smart Innovation School", subtitle: "Kindergarten renovation", images: 0,
     facts: { Location: "Banani, Dhaka", Client: "Smart Innovation", Year: "2023", "My part": "Concept, sketches, floor plans, interior mockups, mood board and final renders" },
     summary: "The renovation of a kindergarten where every corner invites ideas. Children step through the door into a room full of colour, and corridors with characters and scenes from storybooks lead them to explore and discover.",

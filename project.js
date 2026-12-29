@@ -8,7 +8,7 @@
 
   const HINT = ["Scroll twice to open it", "Once more"];
   const page = i => { // made once, kept for the next visit
-    const p = list[i], n = list[(i + 1) % N]; if (pages[i]) { hall.append(pages[i]); pages[i].scrollTop = 0; return pages[i]; }
+    const p = list[i], n = list[(i + 1) % N]; if (pages[i]) { hall.append(pages[i]); pages[i].scrollTop = 0; pages[i].dispatchEvent(new Event("rewind")); return pages[i]; }
     const a = pages[i] = document.createElement("article"); a.className = "work1" + (FEATURE[p.id] ? " feature" : ""); a.id = "s-" + p.id; a.tabIndex = -1; a.setAttribute("aria-label", p.title);
     a.innerHTML = FEATURE[p.id].html(p) + `<footer class="onward"><button aria-label="Next project: ${n.title}"><small>Next project</small><b>${n.title}</b><i><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><circle class="ring" cx="32" cy="32" r="30" pathLength="1"/><path d="M32 20v24M22 34l10 10 10-10"/></svg></i><span>${HINT[0]}</span></button></footer>`;
     hall.append(a); FEATURE[p.id]?.run(a, still); $(".onward button", a).onclick = () => next();
@@ -53,7 +53,7 @@
   }
   async function close(fly = true, h = "#work") {
     if (busy || at < 0) return; busy = true; const a = pages[at], card = SITE.front(at); reset(a); if (h) url(h); document.title = title; box.classList.remove("afloat");
-    if (fly && !still) { box.classList.add("moving"); a.scrollTo({ top: 0, behavior: "instant" }); const f = face(a), c = await flight(f, rect(f), rect(card), false); on(false); c.cancel(); box.classList.remove("moving"); } else on(false);
+    if (fly && !still) { box.classList.add("moving"); a.scrollTo({ top: 0, behavior: "instant" }); a.dispatchEvent(new Event("rewind")); const f = face(a), c = await flight(f, rect(f), rect(card), false); on(false); c.cancel(); box.classList.remove("moving"); } else on(false);
     at = -1; hall.replaceChildren(); if (fly) card.focus({ preventScroll: true }); busy = false;
   }
   async function next(i = (at + 1) % N) {

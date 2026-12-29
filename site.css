@@ -45,7 +45,7 @@ html.menu{overflow:hidden;scrollbar-gutter:stable}.menu .contents{visibility:vis
 .show1{position:absolute;inset:0;background:#0c0c0c}.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;outline:none}.shot.on{opacity:1}img.shot{filter:brightness(.86)}img.pale{filter:brightness(.58)}
 .film{background:#0c0c0c}.film img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(38px) brightness(.4)}.film video{position:absolute;left:var(--m);top:52%;transform:translateY(-50%);width:50vw;height:min(62svh,36vw,100svh - 310px);object-fit:contain;object-position:0 50%}
 .tabs{position:absolute;z-index:3;left:var(--m);top:82px;display:flex;gap:10px}.tabs button{padding:12px 25px 13px;border-radius:99px;font-size:17px;font-weight:600;letter-spacing:-.02em;color:#fff;background:rgba(20,20,20,.42);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .4s,color .4s}.tabs button:hover{background:rgba(255,255,255,.25)}.tabs [aria-pressed=true]{background:#fff;color:#121212}
-.work .wheel{font-size:clamp(24px,min(3.1vw,6.4vh),52px);transition:opacity .35s}.work .wheel.off{opacity:0;visibility:hidden}
+.work .wheel{font-size:clamp(24px,min(3.1vw,6.4vh),52px);transition:opacity .35s}.wheel small{font:500 clamp(11.5px,.92vw,14px)/1 var(--sans);letter-spacing:0;margin-left:14px;opacity:.85;white-space:nowrap}.work .wheel.off{opacity:0;visibility:hidden}
 .info{position:absolute;z-index:3;left:var(--m);bottom:26px;display:flex;align-items:center;gap:20px;text-shadow:0 1px 14px rgba(0,0,0,.6)}.info p{font-size:15px;line-height:1.35;font-weight:500}.info span{display:block;opacity:.8;font-weight:400}.info .pill{text-shadow:none}
 .last{position:absolute;z-index:4;left:0;right:0;top:50%;margin-top:-.55em;text-align:center;font-size:15vw;line-height:1.1;white-space:nowrap;color:#efefed;visibility:hidden}
 
@@ -75,3 +75,4 @@ html.menu{overflow:hidden;scrollbar-gutter:stable}.menu .contents{visibility:vis
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .myname.solid{mix-blend-mode:normal;color:#17181a}
 @media (max-width:900px){#contact{padding-top:96px;gap:34px}#contact #social{gap:22px 18px}#contact #social i{width:50px;height:50px;margin-bottom:9px}}
+ @media (max-width:900px){.work .wheel a{display:inline-flex;flex-direction:row-reverse;align-items:baseline}.wheel small{font-size:10.5px;margin:0 9px 0 0}}

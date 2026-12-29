@@ -14,10 +14,10 @@
   const word = $(".last"); word.innerHTML = [...word.textContent].map(c => `<span>${c}</span>`).join("");
 
   /* a list that turns with the scroll: the name in front stays in the middle. The pointer can also light up a name */
-  const wheel = (el, names) => { el.innerHTML = names.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join(""); const links = $$("a", el); let over = -1, seen = "";
+  const wheel = (el, names) => { el.innerHTML = names.map(([t, h, k]) => `<li><a href="${h}">${t}<small>${k}</small></a></li>`).join(""); const links = $$("a", el); let over = -1, seen = "";
     links.forEach((a, i) => { a.onpointerenter = e => { if (e.pointerType === "mouse") over = i; draw(true); }; a.onpointerleave = () => { over = -1; draw(true); }; a.onfocus = () => { if (a.matches(":focus-visible")) { over = i; draw(true); } }; a.onblur = () => { over = -1; draw(true); }; });
     return x => { const lit = over >= 0 ? over : Math.round(x), key = lit + "|" + x.toFixed(3); if (key !== seen) { seen = key; el.style.transform = `translateY(${-(x + .5) * 1.06}em)`; links.forEach((a, i) => { a.style.setProperty("--o", i === lit ? 1 : Math.max(.26, .58 - Math.abs(i - x) * .07)); i === lit ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); }); } return lit; }; };
-  const [w1, w2] = $$(".work .wheel"), turnP = wheel(w1, P.map(p => [p.title, "#" + p.id])), turnA = wheel(w2, A.map(e => [e.title, "#ai-" + e.id]));
+  const [w1, w2] = $$(".work .wheel"), turnP = wheel(w1, P.map(p => [p.title, "#" + p.id, p.type])), turnA = wheel(w2, A.map(e => [e.title, "#ai-" + e.id, e.year]));
 
   /* ---- the pictures behind the projects ---- */
   const show = $(".show1"), pics = P.map((p, i) => { const g = new Image(); g.className = "shot" + (["nirjhor", "cm-eco-park"].includes(p.id) ? " pale" : ""); g.alt = ""; g.tabIndex = -1; g.decoding = "async"; g.dataset.src = `images/stage/${p.id}.webp`; show.append(g); return g; }); show.append(...AIS.cards); const shots = [...pics, ...AIS.cards];
