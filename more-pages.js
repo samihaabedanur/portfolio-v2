@@ -21,7 +21,7 @@
 
   const idea = ([n, t]) => `<div><b>${n}</b>${t}</div>`;
   const SPOTS = [["Noise and air pollution", 34, 8], ["Site", 56, 16], ["Industrial area", 73, 27], ["Busy city centre", 88, 48]];
-  make("nirjhor", ["The whole complex from above: reception, restaurant, pool, cottage, football field and locker room", 2600, 1462], ["About", "Concept", "Plans", "Sports net", "Details", "Views"],
+  make("nirjhor", ["The whole complex from above: reception, restaurant, pool, cottage, football field and locker room", 2000, 971], ["About", "Concept", "Plans", "Sports net", "Details", "Views"],
     ({ fig }) => `<figure class="river"><div class="show wipe"><img src="images/nirjhor/site.webp" alt="The site between a polluted area, industry and the city centre" width="1215" height="550" loading="lazy">${SPOTS.map(([t, x, y]) => `<span class="tag" style="left:${x}%;top:${y}%">${t}</span>`).join("")}</div><figcaption><b>Site</b></figcaption></figure>`,
     ({ fig, pic }, T, D) => part("bubble", `<div class="col l">${[["Wellness and skills", "Physical and mental growth, together"], ["Nature and craft", "Green zones beside textile and handmade crafts"]].map(idea).join("")}</div><div><h2>Concept</h2>${pic("concept.webp", "Diagram of six groups of spaces around a shared core", 830, 614, "iris")}<div class="core">${idea(["Community core", "A shared hub that brings people together"])}</div></div><div class="col r">${[["Innovation and training", "Learning, strategy and practice"], ["Ecology and retreat", "A pause, close to nature"], ["Skills and facilities", "Youth development, planning and leadership"]].map(idea).join("")}</div>${fig("bubbles.webp", "First sketch", 634, 1011, "down")}`)
       + part("draw trio", `<figure>${pic("plans.webp", "Ground floor plans of the restaurant, the locker room and the cottage", 1621, 1046, "down")}<figcaption><b style="left:0">Restaurant</b><b style="left:33%">Locker and changing room</b><b style="left:64%">Cottage</b></figcaption></figure>`)
@@ -30,13 +30,14 @@
       + views(D, [["pool.jpg", "Swimming pool and cottage", 754, 442], ["reception.jpg", "Reception", 795, 442], ["restaurant-1.jpg", "Restaurant", 755, 420], ["restaurant-2.jpg", "Restaurant, green wall", 725, 430]]));
 
   const PLACES = ["Parking", "Mangrove forest", "Pond", "Fishing pond", "Food stalls", "Restaurant and boating", "Helipad", "Dry playground", "Seating", "Water resort", "Water park"], CUT = [["Mangrove forest", 16.4], ["Boating area", 42.8], ["Playing area", 65.4], ["Restaurant", 77.2], ["Water park", 89.8]];
-  make("cm-eco-park", ["The masterplan by the water, with a gull and a girl looking up", 2600, 1463], ["About", "Masterplan", "Section", "Plants and villa"],
-    ({ fig }) => fig("landscape.webp", "Life in the park", 1536, 1024, "lens", "Mangroves, boat tours and open green places to play"),
-    ({ fig, pic }) => part("master", `${pic("masterplan.webp", "Masterplan with numbered places", 1378, 2067, "down")}<div><h2>Masterplan</h2><ol>${PLACES.map(n => `<li>${n}</li>`).join("")}</ol></div>`)
+  make("cm-eco-park", ["The resort from above, between the sea and the road: mangrove pond, lakes with boats, water villas and pools", 1455, 1899], ["About", "Concept", "Masterplan", "Section", "Plants and villa"],
+    ({ fig }) => fig("masterplan.webp", "Coloured masterplan", 1378, 2067, "down"),
+    ({ fig, pic }) => part("draw", fig("concept.webp", "Concept", 2000, 1332, "wipe", "Mangroves, boat tours and open green places to play"))
+      + part("master", `${pic("plan-cad.webp", "Drawn masterplan with numbered places", 1416, 1686, "down")}<div><h2>Masterplan</h2><ol>${PLACES.map(n => `<li>${n}</li>`).join("")}</ol></div>`)
       + part("long", `<h2>Section AA’</h2><div class="show wipe"><img src="images/cm-eco-park/section-aa.webp" alt="Section through the mangroves, the boating lake, the restaurant and the water park" width="2600" height="596" loading="lazy">${CUT.map(([t, x], i) => `<span class="tag" style="left:${x}%;--i:${i}">${t}</span>`).join("")}</div>`)
       + part("green", fig("plants.webp", "Green diversity", 1058, 1010, "iris", "When each plant flowers, how much shade it needs and who pollinates it") + fig("villa.webp", "Water villa plan", 466, 354, "wipe")));
 
-  make("smart-school", ["Classroom with a red mushroom house and a panda", 1920, 1080], ["About", "Views"],
+  make("smart-school", ["Classroom with a red mushroom house, a panda on the wall and curved tables", 2000, 1509], ["About", "Views"],
     ({ fig }) => fig("plan-ground.webp", "Ground floor", 1109, 622, "wipe"),
     (K, T, D) => views(D, [["play.jpg", "Indoor playing area", 687, 560], ["classroom.jpg", "Classroom", 762, 564], ["reception.jpg", "Reception and waiting", 701, 512], ["library.jpg", "Library", 762, 509], ["corridor.jpg", "Corridor", 697, 503], ["cafeteria.jpg", "Cafeteria", 763, 504]]));
 })();

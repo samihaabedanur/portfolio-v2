@@ -153,3 +153,13 @@
  :is(#s-barque,#s-nibas,#s-nirjhor,#s-cm-eco-park,#s-smart-school) :is(.opening,.pin){height:auto;position:relative}:is(#s-barque,#s-nibas,#s-nirjhor,#s-cm-eco-park,#s-smart-school) .pin{padding-top:74px;display:flex;flex-direction:column-reverse;gap:22px}:is(#s-barque,#s-nibas,#s-nirjhor,#s-cm-eco-park,#s-smart-school) .name{position:static;padding:0 20px;transform:none!important;opacity:1!important}:is(#s-barque,#s-nibas,#s-nirjhor,#s-cm-eco-park,#s-smart-school) .opening img{height:auto;transform:none!important}
  :is(#s-barque,#s-nibas,#s-nirjhor,#s-cm-eco-park,#s-smart-school) .lead{padding-top:34px}.trio figcaption{height:36px}.feature .trio b{white-space:normal;width:30%;line-height:1.2}
 }
+
+/* main images that are not 16:9 show whole: a tall one stands on the right with the name beside it, a wide one keeps its own height */
+#s-cm-eco-park .lead img{width:auto;height:min(84cqh,60cqw)}#s-cm-eco-park .lead figure{width:auto;justify-self:center}
+@media(min-width:901px){
+ :is(#s-cm-eco-park,#s-smart-school) .opening img{width:auto;height:100%;margin-left:auto;transform-origin:100% 50%}:is(#s-cm-eco-park,#s-smart-school) .name{left:3.4cqw;right:auto;top:auto;bottom:max(9cqh,54px)}
+ #s-cm-eco-park .pin{background:#16515f}#s-cm-eco-park .opening img{-webkit-mask:linear-gradient(90deg,transparent,#000 24%);mask:linear-gradient(90deg,transparent,#000 24%)}#s-cm-eco-park .name{max-width:50cqw}#s-cm-eco-park .name h1{font-size:clamp(50px,7cqw,112px);color:#fff}#s-cm-eco-park .name .sub{color:#fff}
+ #s-smart-school .name{width:20cqw}#s-smart-school .name h1{font-size:clamp(32px,3.7cqw,60px)}#s-smart-school .name .sub{font-size:clamp(15px,1.4cqw,21px)}
+ #s-nirjhor .opening{height:auto}#s-nirjhor .opening .pin{position:relative;height:48.55cqw}#s-nirjhor .pin::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(8,14,8,.72),transparent 48%)}#s-nirjhor .name{z-index:1}#s-nirjhor .name :is(h1,.sub){color:#fff}
+}
+#s-cm-eco-park .draw img{max-height:calc(100cqh - 88px)}
