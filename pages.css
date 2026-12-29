@@ -160,6 +160,5 @@
  :is(#s-cm-eco-park,#s-smart-school) .opening img{width:auto;height:100%;margin-left:auto;transform-origin:100% 50%}:is(#s-cm-eco-park,#s-smart-school) .name{left:3.4cqw;right:auto;top:auto;bottom:max(9cqh,54px)}
  #s-cm-eco-park .pin{background:#16515f}#s-cm-eco-park .opening img{-webkit-mask:linear-gradient(90deg,transparent,#000 24%);mask:linear-gradient(90deg,transparent,#000 24%)}#s-cm-eco-park .name{max-width:50cqw}#s-cm-eco-park .name h1{font-size:clamp(50px,7cqw,112px);color:#fff}#s-cm-eco-park .name .sub{color:#fff}
  #s-smart-school .name{width:20cqw}#s-smart-school .name h1{font-size:clamp(32px,3.7cqw,60px)}#s-smart-school .name .sub{font-size:clamp(15px,1.4cqw,21px)}
- #s-nirjhor .opening{height:auto}#s-nirjhor .opening .pin{position:relative;height:48.55cqw}#s-nirjhor .pin::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(8,14,8,.72),transparent 48%)}#s-nirjhor .name{z-index:1}#s-nirjhor .name :is(h1,.sub){color:#fff}
 }
 #s-cm-eco-park .draw img{max-height:calc(100cqh - 88px)}

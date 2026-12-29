@@ -40,10 +40,9 @@ window.PROJECTS = [
   },
   {
     id: "nirjhor", category: "professional", title: "Nirjhor Sports Complex", subtitle: "Sports and leisure", images: 4,
-    facts: { Location: "Birulia, Savar", Client: "Nirjhor Industries Ltd", Year: "2024" },
+    facts: { Location: "Birulia, Savar", Client: "Nirjhor Industries Ltd", Year: "2024", "My part": "Floor plans, digital mockups of interior and exterior, mood board and final renders" },
     summary: "The sports complex blends modern function with leisure. At its heart is a swimming pool, surrounded by large glass panels that fill the space with natural light. A restaurant and a cottage sit beside the pool.",
     text: [
-      ["Concept", "A shared hub at the centre brings people together. Around it are places for wellness and skills, innovation and training, nature and craft, and a quiet retreat close to nature."],
       ["The curved sports net", "The net encloses the field and is also a sculpture. Its curve softens the rigid buildings around it and makes a light, transparent volume that feels sheltered and still connected to the city."],
     ],
   },

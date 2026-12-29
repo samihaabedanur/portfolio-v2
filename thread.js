@@ -1,13 +1,20 @@
-/* A Thread Story, an interior project shown as a slideshow. Texts and drawings from "Portfolio_Interior.pptx", slides 16 to 18.
+/* The slideshow pages, and A Thread Story, an interior project shown as a slideshow. Texts and drawings from "Portfolio_Interior.pptx", slides 16 to 18.
    The page is tall and the slides stand still in it: scrolling, the arrows, the arrow keys or a swipe bring the next slide.
    It also moves on by itself until someone takes over. */
 (() => {
-  const D = "images/thread-story/", STEP = .6; // how far to scroll for one slide, in heights of the page
-  const img = (f, alt, w, h, c = "") => `<img${c && ` class="${c}"`} src="${D}${f}" alt="${alt}" width="${w}" height="${h}" loading="lazy" draggable="false">`;
-  const slide = (name, c, h) => ({ name, html: `<section class="slide ${c}" aria-label="${name}">${h}</section>` });
-  const full = (name, f, alt, w, h) => slide(name, "bleed", `${img(f, alt, w, h)}<h2>${name}</h2>`);
-  const whole = (name, line, f, alt, w, h) => slide(name, "whole1", `<div><h2>${name}</h2><p>${line}</p></div>${img(f, alt, w, h)}`);
-  const note = (pic, t) => `<figure>${pic}<figcaption>${t}</figcaption></figure>`;
+  const STEP = .6; // how far to scroll for one slide, in heights of the page
+  // the pieces of a slide; D is the folder with the images
+  const tools = D => {
+    const img = (f, alt, w, h, c = "") => `<img${c && ` class="${c}"`} src="${D}${f}" alt="${alt}" width="${w}" height="${h}" loading="lazy" draggable="false">`;
+    const slide = (name, c, h) => ({ name, html: `<section class="slide ${c}" aria-label="${name}">${h}</section>` });
+    const full = (name, f, alt, w, h) => slide(name, "bleed", `${img(f, alt, w, h)}<h2>${name}</h2>`);
+    const whole = (name, line, f, alt, w, h) => slide(name, "whole1", `<div><h2>${name}</h2><p>${line}</p></div>${img(f, alt, w, h)}`);
+    const note = (pic, t) => `<figure>${pic}<figcaption>${t}</figcaption></figure>`;
+    const cover = (p, alt, w, h, c = "cover1") => slide("Opening", c, `<img class="lead1" src="${D}main.jpg" alt="${alt}" width="${w}" height="${h}"><div><h1>${p.title}</h1><p>${p.subtitle}</p></div>`);
+    const facts = p => `<dl>${Object.entries(p.facts).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
+    return { img, slide, full, whole, note, cover, facts };
+  };
+  const { img, slide, full, whole, note } = tools("images/thread-story/"), D = "images/thread-story/";
   const ROOMS = [["Kitchenette", 51, 17], ["Coffee corner", 50.6, 36.5], ["Main office", 77.6, 33], ["Staff room", 14.2, 50], ["Reception", 30.7, 61], ["Waiting room", 49.4, 57], ["Meeting room", 73, 59], ["Break room", 14.5, 78], ["WC", 29.5, 76]];
 
   const slides = p => { const T = Object.fromEntries(p.text); return [
@@ -26,7 +33,7 @@
   ]; };
 
   const icon = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`, PAUSE = "M9 6v12M15 6v12", PLAY = "M9 6l9 6-9 6z";
-  FEATURE["thread-story"] = {
+  const deck = slides => ({
     html: p => { const l = slides(p); return `<div class="deck" style="--n:${l.length};--step:${STEP}" role="group" aria-roledescription="slideshow" aria-label="${p.title}"><div class="still1"><div class="reel1">${l.map(s => s.html).join("")}</div>
       <div class="deckbar"><button aria-label="Previous slide">${icon("M14.5 6l-6 6 6 6")}</button><button>${icon(PAUSE)}</button><button aria-label="Next slide">${icon("M9.5 6l6 6-6 6")}</button><p><b>1</b> / ${l.length}</p></div><i class="line1"></i></div></div>`; },
     run: (art, still) => {
@@ -41,5 +48,6 @@
       art.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); stop(); to(at + d); } }); art.addEventListener("wheel", stop, { passive: true });
       let x = null, y = 0; deck.addEventListener("touchstart", e => { stop(); x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true }); deck.addEventListener("touchend", e => { if (x === null) return; const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y; x = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) to(at - Math.sign(dx)); }, { passive: true });
       setInterval(() => { if (!art.isConnected || !art.clientHeight || document.hidden || document.documentElement.classList.contains("menu")) { since = performance.now(); return; } if (on && at < last && performance.now() - since > 6500) to(at + 1); if (on && at === last) stop(); }, 400); draw();
-    } };
+    } });
+  FEATURE["thread-story"] = deck(slides); window.DECK = { tools, deck };
 })();
